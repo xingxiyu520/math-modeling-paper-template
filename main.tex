@@ -1,0 +1,378 @@
+\documentclass[bwprint]{cumcmthesis}
+% 电子版提交若不需要封面与编号页，可改为：
+% \documentclass[withoutpreface,bwprint]{cumcmthesis}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,matrix}
+
+\sisetup{
+  round-mode=places,
+  round-precision=4
+}
+
+\newcommand{\todo}[1]{\textcolor{red}{【待完善：#1】}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\R}{\mathbb{R}}
+\newlength{\figurewidth}
+\setlength{\figurewidth}{0.86\textwidth}
+\newlength{\tablewidth}
+\setlength{\tablewidth}{0.86\textwidth}
+
+\tikzset{
+  flowcell/.style={
+    draw,
+    rounded corners=0pt,
+    align=center,
+    minimum width=0.17\textwidth,
+    minimum height=2.2em,
+    font=\small
+  },
+  flowarrow/.style={-{Stealth[length=2mm]}, thick}
+}
+
+\title{论文题目：基于多源数据与优化模型的若干问题研究}
+\tihao{A}
+\baominghao{000000}
+\schoolname{你的学校}
+\membera{队员一}
+\memberb{队员二}
+\memberc{队员三}
+\supervisor{指导教师}
+\yearinput{2026}
+\monthinput{07}
+\dayinput{19}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+% 摘要按“背景与方法--主要结果--结论与创新”三段写作。
+% 不要在段首手动输入空格；模板已自动设置中文首行缩进 2 个汉字宽度。
+\setlength{\parindent}{2em}
+本文围绕\todo{题目背景中的核心对象}展开研究，针对\todo{问题一、问题二、问题三的概括}等任务，建立了由\todo{主要模型一}、\todo{主要模型二}和\todo{主要模型三}组成的分析框架。首先，依据题目给出的\todo{数据来源或约束条件}，完成数据清洗、指标构造与变量标准化处理；其次，从\todo{机理分析、统计规律或优化目标}出发，构建能够刻画\todo{关键关系}的数学模型；最后，通过\todo{仿真、预测、优化求解或灵敏度分析}验证模型的可靠性与适用性。
+
+针对问题一，本文\todo{简述方法}，得到\todo{主要结果，避免堆砌数字}。针对问题二，本文\todo{简述模型扩展或优化策略}，结果表明\todo{核心结论}。针对问题三，本文进一步考虑\todo{现实约束或扰动因素}，提出\todo{方案、建议或预测结果}。模型检验表明，本文方法在\todo{精度、稳定性、可解释性或可推广性}方面具有较好表现。
+
+本文的主要创新在于：一是\todo{创新点一，如指标体系或建模视角}；二是\todo{创新点二，如模型耦合或求解策略}；三是\todo{创新点三，如结果解释或应用方案}。研究结果可为\todo{实际对象或管理决策}提供定量依据。
+
+\keywords{数学建模\quad 优化模型\quad 数据分析\quad 灵敏度分析\quad 决策评价}
+\end{abstract}
+
+\section{问题重述}
+
+\subsection{问题背景}
+
+\todo{用自己的语言概括题目背景。写作时保留题目的真实情境、研究对象和约束条件，不照搬原题长句。}
+
+随着\todo{现实背景或行业趋势}的发展，\todo{研究对象}在\todo{效率、安全、成本、收益、稳定性等方面}面临新的决策需求。题目提供了\todo{数据、图表或规则}，要求参赛者从数学建模角度分析\todo{核心矛盾}，并提出可操作的定量方案。
+
+\subsection{需要解决的问题}
+
+根据题目要求，本文需要解决以下问题：
+\begin{enumerate}[label=\textbf{问题\arabic*：},leftmargin=4em]
+  \item \todo{概括问题一：通常是数据分析、规律识别、评价或预测。}
+  \item \todo{概括问题二：通常是模型建立、优化决策、路径规划或分类判别。}
+  \item \todo{概括问题三：通常是模型推广、方案比较、鲁棒性分析或政策建议。}
+\end{enumerate}
+
+\section{问题分析}
+
+\subsection{总体思路}
+
+本文遵循“数据处理--机理分析--模型建立--结果检验--方案评价”的技术路线。首先对原始数据进行缺失值、异常值和量纲差异处理；然后结合问题背景确定评价指标、决策变量和约束条件；最后分别建立\todo{模型名称}，并通过对比实验、误差分析或灵敏度分析检验模型有效性。
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[node distance=0.8cm]
+    \node[flowcell] (data) {数据整理\\指标构造};
+    \node[flowcell, right=of data] (analysis) {问题分析\\变量确定};
+    \node[flowcell, right=of analysis] (model) {模型建立\\参数估计};
+    \node[flowcell, below=of model] (solve) {模型求解\\结果输出};
+    \node[flowcell, left=of solve] (test) {模型检验\\灵敏度分析};
+    \node[flowcell, left=of test] (decision) {结论解释\\方案建议};
+    \draw[flowarrow] (data) -- (analysis);
+    \draw[flowarrow] (analysis) -- (model);
+    \draw[flowarrow] (model) -- (solve);
+    \draw[flowarrow] (solve) -- (test);
+    \draw[flowarrow] (test) -- (decision);
+  \end{tikzpicture}
+  \caption{本文总体建模思路}
+  \label{fig:framework}
+\end{figure}
+
+图 \ref{fig:framework} 使用 \LaTeX{} 直接绘制为矢量图。正式写作时，流程图和示意图应使用 TikZ、draw.io、Visio、ProcessOn 或 Python/R 等工具重新绘制并导出为 PDF、SVG 或高清 PNG；不要使用截图，不要使用 AI 生成图。图中文字应与正文同向排布并保证打印后清晰可读。
+
+\subsection{各问题分析}
+
+对于问题一，重点在于\todo{识别变量关系或评价对象差异}。因此本文拟采用\todo{描述统计、相关分析、聚类、主成分、回归、时间序列等}方法，提取影响\todo{目标变量}的关键因素。
+
+对于问题二，重点在于\todo{确定优化目标和约束条件}。本文将\todo{决策变量}设为核心变量，以\todo{最大收益、最小成本、最小误差、最大覆盖率等}为目标函数，并考虑\todo{资源、时间、空间、容量、政策等}约束。
+
+对于问题三，重点在于\todo{推广、预测或方案评价}。本文将在前述模型基础上引入\todo{扰动参数、情景假设或评价指标}，分析模型结果对关键参数变化的敏感程度。
+
+\section{模型假设}
+
+为突出主要矛盾并保证模型可求解，本文作出如下假设：
+\begin{enumerate}
+  \item 题目所给数据真实可靠，数据采集误差对总体结论影响较小。
+  \item 在研究周期内，外部环境保持相对稳定，不发生重大突发事件。
+  \item 未给出的个体差异或随机扰动可通过误差项、平均化处理或情景分析近似刻画。
+  \item 模型中涉及的参数在合理范围内变化，且不会破坏问题的基本约束结构。
+\end{enumerate}
+
+\section{符号说明}
+
+\begin{table}[H]
+  \centering
+  \caption{主要符号说明}
+  \label{tab:symbols}
+  \begin{tabularx}{\tablewidth}{>{\centering\arraybackslash}p{0.18\textwidth}X>{\centering\arraybackslash}p{0.18\textwidth}}
+    \toprule
+    符号 & 含义 & 单位 \\
+    \midrule
+    $i$ & 第 $i$ 个研究对象、节点或样本 & -- \\
+    $t$ & 时间序号 & -- \\
+    $x_i$ & 第 $i$ 个对象的决策变量或特征变量 & 视题意而定 \\
+    $y_i$ & 第 $i$ 个对象的观测结果或预测结果 & 视题意而定 \\
+    $w_j$ & 第 $j$ 个指标的权重 & -- \\
+    $f(\cdot)$ & 目标函数或预测函数 & -- \\
+    $\varepsilon$ & 随机误差项 & -- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{数据处理与描述性分析}
+
+\subsection{数据来源}
+
+\todo{说明数据来自题目附件、公开数据库、人工整理结果或模拟生成数据。若使用外部数据，需要给出来源和获取时间。}
+
+若模型方法参考教材、论文或官方资料，正文中统一使用上标引用命令，例如“综合评价模型可参考数学建模教材中的指标标准化思想\upcite{bib:math-model}”。不要直接使用 \verb|\cite{...}| 作为正文引用命令。
+
+\subsection{数据预处理}
+
+本文对原始数据进行如下处理：
+\begin{enumerate}
+  \item 缺失值处理：对少量缺失数据采用\todo{均值填补、插值、删除或模型估计}。
+  \item 异常值处理：结合箱线图、$3\sigma$ 原则或业务规则识别异常观测。
+  \item 量纲统一：对不同量纲指标采用标准化或归一化处理。
+  \item 指标构造：根据题目含义构造\todo{效率、风险、距离、成本、满意度等}指标。
+\end{enumerate}
+
+若某指标 $x$ 需要进行极差标准化，正向指标可写为
+\begin{equation}
+  z_i=\frac{x_i-\min(x)}{\max(x)-\min(x)}.
+  \label{eq:minmax-positive}
+\end{equation}
+负向指标可写为
+\begin{equation}
+  z_i=\frac{\max(x)-x_i}{\max(x)-\min(x)}.
+  \label{eq:minmax-negative}
+\end{equation}
+
+\section{模型一的建立与求解}
+
+\subsection{模型思路}
+
+\todo{说明模型一解决哪个问题，为什么选择该模型。优秀论文通常会先解释建模依据，再给出公式。}
+
+\subsection{模型建立}
+
+设研究对象集合为 $I=\{1,2,\ldots,n\}$，指标集合为 $J=\{1,2,\ldots,m\}$。若采用加权评价模型，则第 $i$ 个对象的综合得分为
+\begin{equation}
+  S_i=\sum_{j=1}^{m} w_j z_{ij},
+  \label{eq:weighted-score}
+\end{equation}
+其中 $z_{ij}$ 为标准化后的指标值，$w_j$ 为对应指标权重，满足
+\begin{equation}
+  \sum_{j=1}^{m}w_j=1,\quad w_j\ge 0.
+  \label{eq:weight-constraint}
+\end{equation}
+
+\subsection{模型求解}
+
+\todo{给出求解流程、软件工具和关键参数。可以写 MATLAB、Python、Lingo、SPSS、Excel 等，但需与实际使用一致。}
+
+\begin{algorithm}[H]
+  \caption{模型一求解流程}
+  \label{alg:model-one}
+  \begin{algorithmic}[1]
+    \State 输入原始数据矩阵 $X$
+    \State 对 $X$ 进行缺失值、异常值和标准化处理，得到 $Z$
+    \State 根据\todo{熵权法、层次分析法、回归系数或专家赋权}计算权重 $w_j$
+    \State 由式 \eqref{eq:weighted-score} 计算综合得分 $S_i$
+    \State 输出排序结果、关键影响因素和可视化图表
+  \end{algorithmic}
+\end{algorithm}
+
+\subsection{结果分析}
+
+\todo{客观呈现结果。建议采用“表格给数值、文字讲规律”的写法，不要在结果部分过度展开原因解释。}
+
+\begin{table}[H]
+  \centering
+  \caption{模型一结果示例表}
+  \label{tab:model-one-result}
+  \begin{tabularx}{\tablewidth}{>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+    \toprule
+    对象 & 指标一 & 指标二 & 综合得分 \\
+    \midrule
+    A & 0.8123 & 0.6531 & 0.7420 \\
+    B & 0.7014 & 0.7882 & 0.7358 \\
+    C & 0.6325 & 0.5917 & 0.6104 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{模型二的建立与求解}
+
+\subsection{目标函数}
+
+若问题二属于优化决策问题，可将目标函数设为
+\begin{equation}
+  \max F=\sum_{i=1}^{n} c_i x_i-\lambda R(x),
+  \label{eq:objective}
+\end{equation}
+其中 $c_i$ 表示单位收益或贡献度，$x_i$ 表示决策变量，$R(x)$ 表示风险、惩罚或偏离程度，$\lambda$ 为调节参数。
+
+\subsection{约束条件}
+
+常见约束可写为
+\begin{align}
+  \sum_{i=1}^{n} a_i x_i &\le B, \label{eq:budget}\\
+  l_i\le x_i &\le u_i,\quad i=1,2,\ldots,n, \label{eq:bound}\\
+  x_i &\in \{0,1\}\ \text{或}\ x_i\ge 0. \label{eq:domain}
+\end{align}
+
+\subsection{求解与结果}
+
+\todo{说明采用线性规划、整数规划、动态规划、遗传算法、模拟退火、粒子群、最短路算法或其他方法，并给出收敛性或可行性说明。}
+
+建模与求解过程建议用正文步骤写清楚，避免把“建模步骤”“求解步骤”等说明性文字写进标题。例如：
+\begin{enumerate}[label=\textbf{Step \arabic*:},leftmargin=5em]
+  \item 明确决策变量、目标函数和约束条件。
+  \item 说明算法选择依据、参数设置和终止条件。
+  \item 给出求解结果，并结合题意解释其合理性。
+\end{enumerate}
+
+\section{模型三的改进、检验与推广}
+
+\subsection{模型改进}
+
+在模型一和模型二基础上，进一步考虑\todo{随机扰动、时变因素、空间差异、非线性关系或多目标权衡}。改进后的模型可写为
+\begin{equation}
+  \min G(x)=\alpha G_1(x)+(1-\alpha)G_2(x),
+  \label{eq:multi-objective}
+\end{equation}
+其中 $\alpha\in[0,1]$ 表示不同目标之间的权衡系数。
+
+\subsection{模型检验}
+
+本文从以下方面检验模型：
+\begin{enumerate}
+  \item 准确性检验：比较预测值与实际值之间的误差。
+  \item 稳定性检验：改变关键参数，观察结论是否发生显著变化。
+  \item 合理性检验：将模型结论与现实经验、题目背景或已有研究进行对照。
+\end{enumerate}
+
+若有真实观测值 $y_i$ 和预测值 $\hat{y}_i$，均方根误差为
+\begin{equation}
+  \mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}.
+  \label{eq:rmse}
+\end{equation}
+
+\subsection{灵敏度分析}
+
+选取关键参数 $\theta$，在基准值附近按一定比例扰动：
+\begin{equation}
+  \theta'=\theta(1+\delta),\quad \delta\in\{-20\%,-10\%,0,10\%,20\%\}.
+  \label{eq:sensitivity}
+\end{equation}
+比较输出结果变化率，以判断模型对参数变化的敏感程度。
+
+\section{模型评价}
+
+\subsection{模型优点}
+
+\begin{enumerate}
+  \item 模型结构清晰，能够对应题目中的多个子问题。
+  \item 数据处理、模型建立和结果检验过程较为完整，具有一定可复现性。
+  \item 通过灵敏度分析考察关键参数影响，提高了结论的稳健性。
+\end{enumerate}
+
+\subsection{模型不足}
+
+\begin{enumerate}
+  \item 部分假设对复杂现实进行了简化，可能影响模型外推能力。
+  \item 若样本量较小或数据质量有限，参数估计结果可能存在偏差。
+  \item 模型尚未充分考虑\todo{突发事件、空间异质性、长期反馈机制等}。
+\end{enumerate}
+
+\section{结论与建议}
+
+本文针对\todo{题目名称或问题背景}建立了\todo{模型组合}，得到以下结论：
+\begin{enumerate}
+  \item \todo{结论一：对应问题一，写清主要发现。}
+  \item \todo{结论二：对应问题二，写清最优方案或关键参数。}
+  \item \todo{结论三：对应问题三，写清模型推广、检验或建议。}
+\end{enumerate}
+
+基于上述结果，建议\todo{管理者、企业、学校、平台或相关部门}优先关注\todo{关键因素}，并在实际应用中结合\todo{数据更新、成本约束、风险控制}进行动态调整。
+
+\begin{thebibliography}{9}
+  % 正文引用统一使用 \upcite{bib:xxx}，不要使用 \cite{bib:xxx}。
+  \bibitem{bib:math-model}
+  姜启源, 谢金星, 叶俊. 数学模型. 第5版. 北京: 高等教育出版社, 2018.
+
+  \bibitem{bib:optimization}
+  清华大学数学科学系. 运筹学. 第4版. 北京: 清华大学出版社, 2012.
+
+  \bibitem{bib:data}
+  \todo{真实数据来源或题目附件说明，比赛时替换为实际来源。}
+\end{thebibliography}
+
+\begin{appendices}
+
+\section{主要程序代码}
+
+\begin{lstlisting}[language=Python,caption={数据处理与模型求解代码示例}]
+import numpy as np
+import pandas as pd
+
+def minmax_normalize(values, positive=True):
+    values = np.asarray(values, dtype=float)
+    span = values.max() - values.min()
+    if span == 0:
+        return np.zeros_like(values)
+    if positive:
+        return (values - values.min()) / span
+    return (values.max() - values) / span
+
+data = pd.DataFrame({
+    "indicator_1": [0.8, 0.7, 0.6],
+    "indicator_2": [0.6, 0.8, 0.5],
+})
+weights = np.array([0.5, 0.5])
+score = data.values @ weights
+print(score)
+\end{lstlisting}
+
+% 附录只放正文没有出现、但支撑结论所必需且正文放不下的内容。
+% 不要为了凑结构强行写“附录 C”；若没有补充材料，保留主要程序代码即可。
+
+\end{appendices}
+
+\end{document}

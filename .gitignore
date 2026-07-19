@@ -1,0 +1,20 @@
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+
+# Local temporary files
+tmp/
+*.bak
+~$*
+
+# Python cache, in case scripts are added later
+__pycache__/
+*.py[cod]
